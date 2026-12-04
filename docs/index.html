@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="複数の音源とループ映像を組み合わせて、YouTube向けのMP4を書き出すmacOSアプリ。">
+  <meta name="theme-color" content="#101513">
+  <title>TubeMaker — 音源とループ映像から動画を作る</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101513; color: #f0f0e8; }
+    body { margin: 0; }
+    main { width: min(58rem, calc(100% - 3rem)); margin: auto; }
+    header { padding: clamp(3rem, 10vw, 7rem) 0 3rem; border-bottom: 1px solid #364238; }
+    .name { color: #d8ed9b; font-weight: 700; }
+    h1 { max-width: 18em; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.25; margin: .6em 0 .4em; }
+    p, li { line-height: 1.8; color: #c0cbc0; }
+    a { color: #d8ed9b; text-underline-offset: .25em; }
+    a:focus-visible { outline: 2px solid #ebf8ca; outline-offset: 4px; }
+    .links { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 1.7rem; }
+    .button { display: inline-block; background: #d8ed9b; color: #182315; font-weight: 700; padding: .65rem 1rem; border-radius: .5rem; text-decoration: none; }
+    .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem; padding: 2rem 0 3rem; }
+    h2 { font-size: 1.25rem; }
+    ul, ol { padding-inline-start: 1.4em; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="name">▶ TubeMaker</span>
+      <h1>音源とループ映像から、<br>YouTube向けの動画を作る。</h1>
+      <p>曲を並べ、曲間をクロスフェード。音声の長さに合わせて背景を繰り返し、<br>Mac上で1本のMP4に書き出せます。</p>
+      <nav class="links" aria-label="プロジェクトのリンク">
+        <a class="button" href="https://github.com/7thCode/TubeMaker#起動">起動方法を見る</a>
+        <a href="https://github.com/7thCode/TubeMaker">GitHubリポジトリ</a>
+      </nav>
+    </header>
+    <div class="details">
+      <section>
+        <h2>できること</h2>
+        <ul>
+          <li>音源の試聴と曲順の変更</li>
+          <li>曲間のクロスフェード（初期値は0.5秒）</li>
+          <li>背景動画のループとMP4への書き出し</li>
+          <li>YouTube用のチャプター時刻のコピー</li>
+        </ul>
+      </section>
+      <section>
+        <h2>動画の作り方</h2>
+        <ol>
+          <li>音源と背景動画がある入力フォルダを選びます。</li>
+          <li>使う曲、曲順、フェード時間を設定します。</li>
+          <li>出力フォルダとファイル名を指定して書き出します。</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
