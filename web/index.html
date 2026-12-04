@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+  <title>TubeMaker</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="TubeMaker ホーム"><span class="logo">▶</span> TubeMaker<span class="brand-sub">LOCAL VIDEO STUDIO</span></a><span class="local"><i></i> ローカルで制作</span></header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">YOUR MUSIC, ONE FILM</p><h1>音をつないで、ひとつの映像に。</h1><p class="intro">お気に入りの曲順と、繰り返す景色。YouTubeに届ける一本を。</p></div><button id="reload" class="secondary">↻ 素材を再読み込み</button></div>
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <section class="card path-settings" aria-label="入出力パス設定">
+      <div class="path-field"><label class="field-label" for="input-dir">入力素材フォルダ</label><div class="path-control"><input id="input-dir" type="text" placeholder="音源と動画のフォルダの絶対パス" spellcheck="false"><button id="choose-input" class="secondary" hidden>参照…</button></div></div>
+      <div class="path-field"><label class="field-label" for="output-dir">出力フォルダ</label><div class="path-control"><input id="output-dir" type="text" placeholder="保存先フォルダの絶対パス" spellcheck="false"><button id="choose-output" class="secondary" hidden>参照…</button></div></div>
+      <button id="apply-paths" class="secondary">パスを適用</button>
+      <p id="paths-status" class="hint">入力と出力を個別に指定できます。設定は次回起動時も復元します。</p>
+    </section>
+    <div class="workspace">
+      <div class="left-column">
+        <section class="card visual-card">
+          <div class="card-heading"><h2><span class="step">01</span> 背景動画</h2><span id="video-meta" class="muted">素材を読み込み中…</span></div>
+          <div class="screen"><video id="video-preview" controls muted loop playsinline preload="auto"></video><div id="video-empty" class="empty">入力フォルダに動画を置いてください</div></div>
+          <div class="video-select"><select id="video-select" aria-label="背景動画"></select><span class="tag">↻ 音源の長さまでループ</span></div>
+        </section>
+        <section class="card playlist-card">
+          <div class="card-heading"><h2><span class="step">02</span> プレイリスト <span id="track-count" class="count">0 曲</span></h2><button id="reset-order" class="text-button">ファイル名順に戻す</button></div>
+          <div class="list-labels"><span>曲順・音源</span><span>開始 / 長さ</span></div>
+          <ol id="tracks" class="tracks"><li class="empty loading">素材を読み込んでいます…</li></ol>
+          <div class="player"><span id="now-playing">曲の ▶ ボタンで試聴できます</span><audio id="audio-preview" controls preload="none"></audio></div>
+        </section>
+      </div>
+      <aside>
+        <section class="card settings">
+          <div class="card-heading"><h2><span class="step">03</span> 書き出し設定</h2><span class="tag accent">MP4</span></div>
+          <label class="field-label" for="fade">曲間のクロスフェード</label>
+          <div class="fade-control"><input id="fade" type="number" min="0" max="30" step="0.1" value="0.5"><span>秒</span></div>
+          <div class="fade-diagram" aria-hidden="true"><span>前の曲</span><div class="fade-lines"><i></i><b></b></div><span>次の曲</span></div>
+          <p class="hint">前の曲の終わりと次の曲の始まりを重ね、音量をなめらかに切り替えます。0秒でそのまま連結。</p>
+          <div class="divider"></div>
+          <label class="field-label" for="filename">出力ファイル名</label>
+          <input id="filename" type="text" value="After-Hours-01.mp4" spellcheck="false">
+          <label class="field-label" for="folder">出力フォルダ内のサブフォルダ</label>
+          <div class="folder-field"><input id="folder" type="text" placeholder="サブフォルダ（任意）" aria-label="保存先サブフォルダ"></div>
+          <p class="hint">出力ファイルパス</p><p id="output-path" class="output-path"></p>
+          <div class="format-summary"><div><span>映像</span><strong id="format-video">元動画の解像度・フレームレート</strong></div><div><span>音声</span><strong>AAC · 320 kbps · 48 kHz</strong></div></div>
+          <div class="total"><span>完成動画の長さ</span><strong id="total-duration">00:00</strong><small id="total-detail">音源を選択してください</small></div>
+          <button id="render" class="primary" disabled>動画を書き出す <span>↗</span></button>
+          <p class="footnote">素材のファイルはそのまま残ります</p>
+        </section>
+        <section class="card job-card" aria-live="polite"><div class="job-top"><span id="job-status">準備中</span><span id="job-percent"></span></div><progress id="progress" value="0" max="100"></progress><p id="job-message">素材を読み込んでいます…</p><button id="cancel" class="secondary" hidden>書き出しを中止</button><div id="result" hidden><p id="result-path"></p><div class="result-actions"><button id="play-result" class="secondary">完成動画を再生</button><button id="reveal-result" class="secondary" hidden>Finderで表示</button><a id="download" class="secondary" href="/result?download=1" download>保存</a></div><details><summary>チャプター時刻</summary><textarea id="chapters" readonly aria-label="チャプター時刻"></textarea><button id="copy-chapters" class="text-button">コピー</button></details></div></section>
+      </aside>
+    </div>
+    <footer><span>TubeMaker</span><span>音源 → クロスフェード → ループ映像 → 完成</span><span>すべて、このMacの中で。</span></footer>
+  </main>
+</body>
+</html>

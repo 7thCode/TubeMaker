@@ -1,0 +1,21 @@
+{
+  "name": "tubemaker",
+  "version": "0.1.2",
+  "private": true,
+  "description": "音源とループ動画をつなぐローカル動画制作アプリ",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "icon:build": "electron scripts/render-icon.cjs",
+    "test": "node --test tests/paths.test.cjs && python3 -m unittest discover -s tests -v",
+    "test:desktop": "node tests/desktop-smoke.cjs",
+    "test:packaged": "node tests/packaged-smoke.cjs",
+    "test:paths": "node tests/directory-smoke.cjs",
+    "package:mac": "node scripts/package-mac.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.6.0",
+    "playwright": "1.65.2"
+  }
+}

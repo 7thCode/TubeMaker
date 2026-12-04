@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+source/
+output/
+.tubemaker-settings.json
+.tubemaker-settings.json.tmp
+.tubemaker-paths.json
+.tubemaker-paths.json.tmp
+.electron-test/
+.venv-build/
+build/
+dist/
